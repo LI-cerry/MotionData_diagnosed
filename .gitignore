@@ -1,0 +1,34 @@
+# Local datasets, body models, and generated experiments
+/data/
+/models/
+/outputs/
+/runs/
+MUJOCO_LOG.TXT
+*.log
+
+# Python environments and caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.ipynb_checkpoints/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+/.vscode/*
+!/.vscode/launch.json
+!/.vscode/settings.json
+
+# Local notes and build artifacts in the independent MuscleMimic checkout
+/MuscleMimic/*.pdf
+/MuscleMimic/uv.lock

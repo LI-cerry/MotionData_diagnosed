@@ -1,0 +1,79 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Camargo Stage 1.1 · 单试次源运动验证",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "camargo_stage1",
+            "cwd": "${workspaceFolder}",
+            "args": [
+                "--subject", "AB06", "--mode", "stair",
+                "--trial", "stair_1_l_01_01.mat", "--model", "AB06.osim"
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "MyoLegs80 · 五段地形重定向与视频",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "myolegs80.terrain",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "独立地形重建 · KIT 上坡示例",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "terrain_reconstruction",
+            "cwd": "${workspaceFolder}",
+            "args": [
+                "data/AMASS/KIT/3/slope_up01_poses.npz", "--kind", "slope",
+                "--output", "outputs/profiles/slope_up01.json", "--overwrite"
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "MyoLegs80 · GMR-Fit 单段重定向",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "myolegs80",
+            "cwd": "${workspaceFolder}",
+            "args": ["${input:motion}"],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "MyoLegs80 · KIT 六段验证",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "myolegs80",
+            "cwd": "${workspaceFolder}",
+            "args": [
+                "KIT/3/walk_6m_straight_line04_poses",
+                "KIT/11/LeftTurn08_poses",
+                "KIT/3/upstairs04_poses",
+                "KIT/3/downstairs04_poses",
+                "KIT/3/slope_up01_poses",
+                "KIT/3/slope_down01_poses"
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "MyoLegs80 · 导出回放视频",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "myolegs80.replay",
+            "cwd": "${workspaceFolder}",
+            "args": ["outputs/MyoLegs80/gmr/${input:motion}.npz"],
+            "console": "integratedTerminal"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "motion",
+            "type": "promptString",
+            "description": "AMASS 动作名（相对于 data/AMASS，省略 .npz）",
+            "default": "KIT/3/walk_6m_straight_line04_poses"
+        }
+    ]
+}
